@@ -81,8 +81,11 @@ ClamAV note:
 - Startup race protection is enabled by default (scheduler waits before first auto-scan and retries sidecar readiness quietly).
 - Only set `CLAMAV_TCP_HOST`, `CLAMAV_TCP_PORT`, `CLAMAV_SCAN_TARGET`, `CLAMAV_SCAN_TARGET_HOST`, `CLAMAV_SCAN_TIMEOUT_SECONDS`, `CLAMAV_ROOT_DIR`, `CLAMAV_QUARANTINE_ENABLED`, `CLAMAV_QUARANTINE_DIR`, `CLAMAV_AUTO_SCAN`, `CLAMAV_AUTO_SCAN_INTERVAL_SECONDS`, `CLAMAV_AUTO_SCAN_STARTUP_DELAY_SECONDS`, `CLAMAV_AUTO_SCAN_RETRY_DELAY_SECONDS` when you want non-default values.
 
-Default image stays on:
-- `REPO_IMAGE=ghcr.io/tillforge/tillforge-repository:latest`
+Deployment image is digest-only:
+- `REPO_IMAGE_REPOSITORY=ghcr.io/tillforge/tillforge-repository`
+- `REPO_IMAGE_DIGEST=sha256:...` copied from the signed CI release-evidence
+  artifact after Cosign verification. Tags, including `latest`, are not valid
+  Compose deployment inputs.
 
 Automatic TLS renewal is enabled by default in-container:
 - `CERTBOT_AUTO_RENEW=true`
@@ -133,7 +136,7 @@ make recover-postgresql
 make recover-sqlite
 ```
 
-Update to latest images and recreate running services:
+Update to a newly verified digest and recreate running services:
 
 ```bash
 make refresh-sqlite

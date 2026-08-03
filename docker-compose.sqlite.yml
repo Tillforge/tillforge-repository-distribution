@@ -2,7 +2,8 @@ version: "3.8"
 
 services:
   clamav:
-    image: clamav/clamav:latest
+    image: clamav/clamav@sha256:1377325628850103e988fe2840f4abae9acda41c0cc167d44c2843c534f83466
+    platform: linux/amd64
     container_name: tillforge-repository-clamav
     environment:
       - TZ=${TZ:-Europe/Amsterdam}
@@ -16,7 +17,8 @@ services:
       - no-new-privileges:true
 
   repository:
-    image: ${REPO_IMAGE:-ghcr.io/tillforge/tillforge-repository:latest}
+    image: ${REPO_IMAGE_REPOSITORY:?Set REPO_IMAGE_REPOSITORY}@${REPO_IMAGE_DIGEST:?Set REPO_IMAGE_DIGEST to a signed sha256 digest}
+    platform: linux/amd64
     container_name: tillforge-repository
     depends_on:
       - clamav

@@ -88,6 +88,11 @@ has_env_value() {
 
 has_env_value "REPO_ADMIN_API_KEY" || { echo "ERROR: REPO_ADMIN_API_KEY missing"; exit 1; }
 has_env_value "SYNC_API_SHARED_SECRET" || { echo "ERROR: SYNC_API_SHARED_SECRET missing"; exit 1; }
+has_env_value "REPO_IMAGE_REPOSITORY" || { echo "ERROR: REPO_IMAGE_REPOSITORY missing"; exit 1; }
+if ! grep -Eq '^REPO_IMAGE_DIGEST=sha256:[0-9a-f]{64}$' "$ENV_FILE"; then
+  echo "ERROR: REPO_IMAGE_DIGEST must be a lowercase sha256 digest from signed release evidence"
+  exit 1
+fi
 if [[ "$MODE" == "postgresql" ]]; then
   has_env_value "POSTGRES_PASSWORD" || { echo "ERROR: POSTGRES_PASSWORD missing"; exit 1; }
 fi
