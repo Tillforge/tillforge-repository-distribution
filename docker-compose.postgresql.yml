@@ -68,6 +68,12 @@ services:
       - REPO_ADMIN_API_KEY=${REPO_ADMIN_API_KEY:-}
       - SYNC_API_SHARED_SECRET=${SYNC_API_SHARED_SECRET:-}
       - REPO_PUBLIC_ACCESS=${REPO_PUBLIC_ACCESS:-false}
+      # Per-tenant credentials require an authority package that is not
+      # included in this distribution; empty keeps the single-scope modes.
+      - REPO_PROTOCOL_CREDENTIAL_AUTHORITY=${REPO_PROTOCOL_CREDENTIAL_AUTHORITY:-}
+      # Legacy package API, admin UI and sync plane. false serves only
+      # repository/1 and /health.
+      - REPO_LEGACY_PLANE_ENABLED=${REPO_LEGACY_PLANE_ENABLED:-true}
       - REPO_RATE_LIMIT=${REPO_RATE_LIMIT:-100}
       - REPO_SSL_ENABLED=${REPO_SSL_ENABLED:-false}
       - REPO_SSL_CERT_PATH=${REPO_SSL_CERT_PATH:-}
